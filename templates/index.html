@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Cookies & Digital Signature System</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <header>
+    <h1>🔐 Secure Cookies & Digital Signature System</h1>
+    <p>Data Integrity & Authentication — Task 1</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" onclick="showTab('partA')">Part A — Cookie MAC</button>
+    <button class="nav-btn"        onclick="showTab('partB')">Part B — Digital Signature</button>
+    <button class="nav-btn bonus"  onclick="showTab('bonus')">⭐ Bonus — Attacks</button>
+  </nav>
+
+  <!-- ===================== PART A ===================== -->
+  <section id="partA" class="tab active">
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">1</span> User Login</div>
+      <div class="form-row">
+        <input id="username" type="text"   placeholder="Username" value="Ahmed"/>
+        <input id="role"     type="text"   placeholder="Role (e.g. user, admin)" value="user"/>
+        <button class="btn primary" onclick="doLogin()">Login</button>
+      </div>
+      <div id="loginResult" class="result-box hidden"></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">2</span> Access Protected Resource (Valid Cookie)</div>
+      <button class="btn success" onclick="doVerifyCookie(false)">Verify Cookie</button>
+      <div id="verifyResult" class="result-box hidden"></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">3</span> Hacker Tampers with Cookie</div>
+      <div class="form-row">
+        <input id="hackerRole" type="text" placeholder="Role hacker wants (e.g. admin)" value="admin"/>
+        <button class="btn danger" onclick="doTamper()">Tamper Cookie</button>
+      </div>
+      <div id="tamperResult" class="result-box hidden"></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">4</span> Server Detects Tampering</div>
+      <button class="btn warning" onclick="doVerifyTampered()">Verify Tampered Cookie</button>
+      <div id="tamperVerifyResult" class="result-box hidden"></div>
+    </div>
+
+  </section>
+
+  <!-- ===================== PART B ===================== -->
+  <section id="partB" class="tab">
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">1</span> Generate RSA Key Pair</div>
+      <button class="btn primary" onclick="doGenerateKeys()">Generate RSA-2048 Keys</button>
+      <div id="keysResult" class="result-box hidden"></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">2</span> Create & Sign File</div>
+      <textarea id="fileContent" rows="4" placeholder="Enter your file content here...">This is a legitimate document signed by the original sender.</textarea>
+      <button class="btn success" onclick="doSignFile()">Sign File</button>
+      <div id="signResult" class="result-box hidden"></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">3</span> Verify Original File</div>
+      <button class="btn success" onclick="doVerifyFile(false)">Verify Original</button>
+      <div id="verifyFileResult" class="result-box hidden"></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">4</span> Hacker Modifies File</div>
+      <textarea id="tamperedContent" rows="4" placeholder="Modify the content here to simulate tampering...">This is a legitimate document signed by the original sender. [HACKED: Transfer money to attacker!]</textarea>
+      <button class="btn danger" onclick="doVerifyFile(true)">Verify Tampered File</button>
+      <div id="tamperFileResult" class="result-box hidden"></div>
+    </div>
+
+  </section>
+
+  <!-- ===================== BONUS ===================== -->
+  <section id="bonus" class="tab">
+
+    <div class="bonus-intro">
+      <h2>⭐ Bonus: Key Substitution Attacks</h2>
+      <p>Based on <strong>Wong (Page 150)</strong> — Demonstrates attacks on Textbook RSA (no padding).</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">Run Both Attacks</div>
+      <p class="note">⚠️ This uses Textbook RSA (no PSS padding) to demonstrate the vulnerability. Real systems use PSS padding which prevents these attacks.</p>
+      <button class="btn bonus-btn" onclick="doBonus()">▶ Run Key Substitution Attacks</button>
+      <div id="bonusResult" class="result-box hidden"></div>
+    </div>
+
+  </section>
+
+  <script src="/static/css/app.js"></script>
+</body>
+</html>
